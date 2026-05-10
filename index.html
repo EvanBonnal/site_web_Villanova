@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Accueil - Culture VillaNova</title>
+    </head>
+<body>
+
+    <header>
+        <nav aria-label="Navigation principale">
+            <a href="index.html">
+                <img src="assets/img/logo-villanova.svg" alt="Accueil Culture VillaNova" width="200" height="50">
+            </a>
+            
+            <form role="search">
+                
+                <input type="search" id="site-search" name="q" placeholder="Rechercher un événement...">
+                <!-- <button type="submit">Rechercher</button> -->
+            </form>
+
+            <ul>
+                <li><a href="connexion.html">Se connecter</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section aria-labelledby="hero-title">
+            <h1 id="hero-title">Découvrez le meilleur de VilleNova !</h1>
+            
+            <nav aria-label="Filtres par catégorie">
+                <ul>
+                    <li><button aria-pressed="true">Tous</button></li>
+                    <li><button aria-pressed="false">Concert</button></li>
+                    <li><button aria-pressed="false">Exposition</button></li>
+                    <li><button aria-pressed="false">Théâtre</button></li>
+                    <li><button aria-pressed="false">Festival</button></li>
+                </ul>
+            </nav>
+        </section>
+
+    <section aria-labelledby="events-title">
+        <h2 id="events-title"></h2>
+     
+
+        <div class="events-grid">
+        
+            <article class="event-card">
+                <picture>
+                    <img src="assets/img/rock-night.webp" alt="Concert de rock" loading="lazy" width="400" height="250">
+                </picture>
+                <span class="badge-eco">Éco-responsable</span>
+                <h3>Indie Rock Night</h3>
+                <p><time datetime="2026-05-20">20 Mai 2026</time></p>
+                <p>Catégorie : Festival</p>
+                <p>Tarif : 12€</p>
+                <a href="evenement.html">Voir les détails</a>
+            </article>
+
+            <article class="event-card">
+                <picture>
+                    <img src="assets/img/art-expo.webp" alt="Exposition d'art moderne" loading="lazy" width="400" height="250">
+                </picture>
+                <span class="badge-eco">Éco-responsable</span>
+                <h3>Modern Art Expo</h3>
+                <p><time datetime="2026-05-22">22 Mai 2026</time></p>
+                <p>Catégorie : Exposition</p>
+                <p>Tarif : Gratuit</p>
+                <a href="#">Voir les détails</a>
+            </article>
+
+            <article class="event-card">
+                <picture>
+                    <img src="assets/img/cinema.webp" alt="Cinéma en plein air" loading="lazy" width="400" height="250">
+                </picture>
+                <h3>Open-Air Cinema</h3>
+                <p><time datetime="2026-05-25">25 Mai 2026</time></p>
+                <p>Catégorie : Festival</p>
+                <p>Tarif : 5€</p>
+                <a href="#">Voir les détails</a>
+            </article>
+
+            <article class="event-card">
+                <picture>
+                    <img src="assets/img/Festival.webp" alt="Festival VillaNova" loading="lazy" width="400" height="250">
+                </picture>
+                <span class="badge-eco">Éco-responsable</span>
+                <h3>Festival VilleNova</h3>
+                <p><time datetime="2026-06-01">1 Juin 2026</time></p>
+                <p>Catégorie : Festival</p>
+                <p>Tarif : 30€</p>
+                <a href="#">Voir les détails</a>
+            </article>
+
+            <article class="event-card">
+                <picture>
+                    <img src="assets/img/photo.webp" alt="Exposition photo" loading="lazy" width="400" height="250">
+                </picture>
+                <h3>Exposition Photographie</h3>
+                <p><time datetime="2026-06-12">12 Juin 2026</time></p>
+                <p>Catégorie : Exposition</p>
+                <p>Tarif : 8€</p>
+                <a href="#">Voir les détails</a>
+            </article>
+
+            <article class="event-card">
+                <picture>
+                    <img src="assets/img/theatre.webp" alt="Pièce de théâtre" loading="lazy" width="400" height="250">
+                </picture>
+                <h3>Théâtre : L'Avare</h3>
+                <p><time datetime="2026-06-15">15 Juin 2026</time></p>
+                <p>Catégorie : Théâtre</p>
+                <p>Tarif : 15€</p>
+                <a href="#">Voir les détails</a>
+            </article>
+
+        </div>
+    </section>
+    </main>
+
+    <footer>
+        <section>
+            <h2>CultureVillaNova</h2>
+            <p>Découvrez le meilleur de la culture locale. Tous vos événements en un seul endroit.</p>
+        </section>
+        
+        <section>
+            <h2>Liens utiles</h2>
+            <ul>
+                <li><a href="#">À propos</a></li>
+                <li><a href="#">Mentions légales</a></li>
+                <li><a href="#">Politique de confidentialité</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Suivez-nous</h2>
+            <ul>
+                <li><a href="#" aria-label="Facebook">Facebook</a></li>
+                <li><a href="#" aria-label="Instagram">Instagram</a></li>
+                <li><a href="#" aria-label="Twitter">Twitter</a></li>
+            </ul>
+        </section>
+        
+        <p>&copy; 2026 Culture VillaNova. Tous droits réservés.</p>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>

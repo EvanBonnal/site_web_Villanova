@@ -1,0 +1,363 @@
+// ==========================================
+// 1. VARIABLES (Charte Graphique)
+// ==========================================
+$primary-color: #2D6A4F; // Vert forêt
+$accent-color: #A5D15A;  // Vert printemps
+$text-dark: #212529;     // Anthracite
+$bg-light: #F8F9FA;      // Blanc cassé
+$white: #FFFFFF;
+
+$font-main: 'Segoe UI', Roboto, Arial, sans-serif;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 32px;
+$border-radius: 8px;
+
+// ==========================================
+// 2. MIXINS (Fonctions réutilisables)
+// ==========================================
+// Mixin pour le Responsive (Mobile First) 
+@mixin tablet {
+  @media (min-width: 768px) {
+    @content;
+  }
+}
+
+// Mixin pour les boutons 
+@mixin btn-style($bg-color, $text-color) {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: $bg-color;
+  color: $text-color;
+  border: none;
+  border-radius: $border-radius;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+
+  &:hover {
+    background-color: darken($bg-color, 10%);
+    transform: translateY(-2px);
+  }
+}
+
+// ==========================================
+// 3. STYLES GLOBAUX & TYPOGRAPHIE
+// ==========================================
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: $font-main;
+  background-color: $bg-light;
+  color: $text-dark;
+  line-height: 1.6; // Line-height confortable pour l'accessibilité
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// ==========================================
+// 4. LAYOUT & NESTING (Le cœur de la page)
+// ==========================================
+
+// En-tête
+header {
+  background-color: $white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: $spacing-md $spacing-lg;
+
+  nav {
+    display: flex;
+    flex-direction: column; // Mobile First : empilé
+    align-items: center;
+    gap: $spacing-md;
+
+    @include tablet {
+      flex-direction: row; // Sur tablette/PC : aligné horizontalement
+      justify-content: space-between;
+    }
+
+    form {
+      display: flex;
+      width: 100%;
+      max-width: 400px;
+
+      input {
+        flex: 1;
+        padding: 8px 12px;
+        border: 1px solid #ccc;
+        border-radius: $border-radius;
+      }
+    }
+
+    ul {
+      list-style: none;
+      a {
+        @include btn-style($primary-color, $white);
+      }
+    }
+  }
+}
+
+// Contenu Principal
+main {
+  padding: $spacing-lg;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  // Section Héro
+  #hero-title {
+    text-align: center;
+    color: $primary-color;
+    margin-bottom: $spacing-md;
+    font-size: 2rem;
+  }
+
+  nav[aria-label="Filtres par catégorie"] ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $spacing-sm;
+    list-style: none;
+    margin-bottom: $spacing-lg;
+
+    button {
+      @include btn-style($white, $primary-color);
+      border: 1px solid $primary-color;
+      
+      &[aria-pressed="true"] {
+        background-color: $primary-color;
+        color: $white;
+      }
+    }
+  }
+
+  // Grille des événements (CSS Grid) 
+section[aria-labelledby="events-title"] {
+  margin-top: $spacing-lg;
+  
+  // Et on l'applique uniquement à la boîte qui contient les cartes
+  .events-grid {
+    display: grid;
+    grid-template-columns: 2fr; // Mobile First : 1 colonne par défaut
+    gap: $spacing-lg;
+
+    @include tablet {
+      // Sur grand écran, seules les cartes se mettront en colonnes
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+    }
+  }
+}
+}
+
+// Carte d'événement (Démonstration du Nesting)
+.event-card {
+  display: flex;
+  flex-direction: column;
+  background: $white;
+  border-radius: $border-radius;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  position: relative;
+  transition: transform 0.3s;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  img {
+      width: 100%;
+      height: 200px; 
+      object-fit: cover; 
+      object-position: center; 
+    }
+
+  .badge-eco {
+    position: absolute;
+    top: $spacing-sm;
+    right: $spacing-sm;
+    background-color: $accent-color;
+    color: $text-dark;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+
+  h3, p {
+    padding: 0 $spacing-md;
+  }
+
+  h3 {
+    margin-top: $spacing-md;
+    color: $primary-color;
+  }
+
+  a {
+    display: block;
+    text-align: center;
+    margin: $spacing-md;
+    @include btn-style($primary-color, $white);
+  }
+}
+
+// Pied de page
+footer {
+  background-color: $text-dark;
+  color: $white;
+  padding: $spacing-lg;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-lg;
+  text-align: center;
+
+  @include tablet {
+    grid-template-columns: repeat(3, 1fr);
+    text-align: left;
+  }
+
+  a {
+    color: $accent-color;
+    text-decoration: none;
+    
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  ul {
+    list-style: none;
+    margin-top: $spacing-md;
+    
+    li {
+      margin-bottom: $spacing-sm;
+    }
+  }
+}
+
+// ==========================================
+// 5. PAGE DÉTAIL ÉVÉNEMENT
+// ==========================================
+
+// Bouton d'action principal
+.btn-primary {
+  @include btn-style($primary-color, $white);
+  margin-top: $spacing-sm;
+}
+
+// Le contenu principal de l'événement
+main > article {
+  background: $white;
+  padding: $spacing-lg;
+  border-radius: $border-radius;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  margin-bottom: $spacing-lg;
+
+  // Disposition en grille (Mobile First : 1 colonne)
+  display: grid;
+  gap: $spacing-lg;
+
+  @include tablet {
+    // Sur grand écran : 2/3 pour le texte, 1/3 pour l'aside "Mobilité"
+    grid-template-columns: 2fr 1fr; 
+  }
+
+  // L'en-tête et la vidéo prennent toute la largeur en haut de l'article
+  header, section[aria-label="Image de présentation"] {
+    @include tablet {
+      grid-column: 1 / -1; // Force l'élément à prendre toute la largeur
+    }
+  }
+
+  h1 {
+    color: $primary-color;
+    margin-bottom: $spacing-sm;
+  }
+
+  // Le badge éco spécifique à la page événement
+  .badge-eco {
+    display: inline-block;
+    background-color: $accent-color;
+    color: $text-dark;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: $spacing-md;
+  }
+
+  // Vidéo 100% responsive
+  video {
+    width: 100%;
+    border-radius: $border-radius;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  // Bloc de la barre latérale "Mobilité douce"
+  aside {
+    background-color: $bg-light;
+    padding: $spacing-md;
+    border-radius: $border-radius;
+    border-left: 4px solid $accent-color; // Petite barre verte de décoration
+    height: fit-content; // Pour ne pas qu'il s'étire inutilement
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: $spacing-md;
+      color: $primary-color;
+    }
+
+    ul {
+      list-style: none;
+      li {
+        margin-bottom: $spacing-sm;
+      }
+    }
+  }
+}
+
+// Section "Vous aimerez aussi"
+#suggestions-title {
+  color: $primary-color;
+  margin-bottom: $spacing-md;
+}
+
+.event-card-small {
+  background: $white;
+  border-radius: $border-radius;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  width: 100%;
+  max-width: 300px; // Carte plus petite que sur l'accueil
+  transition: transform 0.3s;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+  }
+
+  h3 {
+    padding: $spacing-md $spacing-md 0 $spacing-md;
+    color: $primary-color;
+  }
+  
+  a {
+    display: block;
+    text-align: center;
+    margin: $spacing-md;
+    @include btn-style($primary-color, $white);
+  }
+}
